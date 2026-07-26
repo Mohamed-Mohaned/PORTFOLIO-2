@@ -1,1 +1,42 @@
 @import "tailwindcss";
+
+@keyframes orbit3D {
+  0% {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(0);
+  }
+
+  25% {
+    transform: perspective(1200px) rotateY(8deg) rotateX(4deg) translateY(-15px);
+  }
+
+  50% {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(-30px);
+  }
+
+  75% {
+    transform: perspective(1200px) rotateY(-8deg) rotateX(-4deg) translateY(-15px);
+  }
+
+  100% {
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes rotateRing {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.photo-3d {
+  animation: orbit3D 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.ring {
+  animation: rotateRing 12s linear infinite;
+}
