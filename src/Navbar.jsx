@@ -9,12 +9,10 @@ import {
   Download,
   User,
 } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
 
-export default function Navbar() {
+export default function Navbar({ darkMode, setDarkMode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
-
+    
   return (
     <nav
       className={`fixed top-0 left-0 w-full z-50 backdrop-blur-xl border-b transition-all duration-300 ${darkMode
@@ -45,16 +43,16 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center relative">
 
           <Search
-            size={18}
-            className="absolute left-4 text-gray-400"
+            size={16}
+            className="absolute left-3 text-gray-400"
           />
 
           <input
             type="text"
             placeholder="Search..."
-            className={`w-72 h-11 rounded-full pl-12 pr-4 outline-none transition-all duration-300 ${darkMode
-              ? "bg-slate-900 border border-slate-700 focus:border-cyan-400"
-              : "bg-gray-100 border border-gray-300 focus:border-cyan-500"
+            className={`w-48 xl:w-56 h-10 rounded-full pl-10 pr-4 text-sm outline-none transition-all duration-300 ${darkMode
+                ? "bg-slate-900 border border-slate-700 focus:border-cyan-400"
+                : "bg-gray-100 border border-gray-300 focus:border-cyan-500"
               }`}
           />
 
@@ -122,43 +120,23 @@ export default function Navbar() {
         {/* Right Side */}
         <div className="flex items-center gap-3">
 
-          <button className="hidden lg:flex w-10 h-10 rounded-full items-center justify-center hover:bg-cyan-500 transition">
-            <Bell size={20} />
-          </button>
-
           <button
             onClick={() => setDarkMode(!darkMode)}
-            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-cyan-500 transition"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-cyan-500 transition cursor-pointer "
           >
             {darkMode ? <Sun size={20} /> : <Moon size={20} />}
           </button>
 
-          <a
-            href="#"
-            className="hidden lg:flex w-10 h-10 rounded-full items-center justify-center hover:bg-cyan-500 transition"
-          >
-            <FaGithub size={20} />
-          </a>
+          
 
-          <a
-            href="#"
-            className="hidden lg:flex w-10 h-10 rounded-full items-center justify-center hover:bg-cyan-500 transition"
-          >
-            <FaLinkedin size={20} />
-          </a>
-
-          <button className="hidden lg:flex items-center gap-2 px-5 h-11 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-105 transition">
+          <button className="hidden lg:flex items-center gap-2 px-5 h-11 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:scale-105 transition cursor-pointer ">
             <Download size={18} />
             CV
           </button>
 
-          <div className="hidden lg:flex w-11 h-11 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 items-center justify-center">
-            <User size={20} />
-          </div>
-
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-cyan-500 transition"
+            className="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-cyan-500 transition cursor-pointer "
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -262,32 +240,11 @@ export default function Navbar() {
           {/* Bottom */}
           <div className="px-6 pb-6">
 
-            <button className="w-full h-12 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center gap-2 font-semibold hover:scale-105 transition">
+            <button className="w-full h-12 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center gap-2 font-semibold hover:scale-105 transition cursor-pointer ">
               <Download size={18} />
               Download CV
             </button>
 
-            <div className="flex justify-center gap-5 mt-6">
-
-              <a
-                href="#"
-                className="w-11 h-11 rounded-full bg-slate-800 hover:bg-cyan-500 transition flex items-center justify-center"
-              >
-                <FaGithub size={20} />
-              </a>
-
-              <a
-                href="#"
-                className="w-11 h-11 rounded-full bg-slate-800 hover:bg-cyan-500 transition flex items-center justify-center"
-              >
-                <FaLinkedin size={20} />
-              </a>
-
-              <button className="w-11 h-11 rounded-full bg-slate-800 hover:bg-cyan-500 transition flex items-center justify-center">
-                <Bell size={20} />
-              </button>
-
-            </div>
 
           </div>
         </div>
