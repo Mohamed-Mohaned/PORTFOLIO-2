@@ -1,5 +1,9 @@
 import { useState } from "react";
-import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ServiceDetails from "./ServiceDetails";
+
+
+
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
@@ -9,16 +13,9 @@ import Services from "./Services";
 import Contact from "./Contact";
 import Footer from "./Footer";
 
-function App() {
-  const [darkMode, setDarkMode] = useState(true);
-
+function Home({ darkMode }) {
   return (
     <>
-      <Navbar
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-      />
-
       <Hero darkMode={darkMode} />
       <About darkMode={darkMode} />
       <Skills darkMode={darkMode} />
@@ -26,8 +23,25 @@ function App() {
       <Services darkMode={darkMode} />
       <Contact darkMode={darkMode} />
       <Footer darkMode={darkMode} />
-
     </>
+  );
+}
+
+function App() {
+  const [darkMode, setDarkMode] = useState(true);
+
+  return (
+    <BrowserRouter>
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+
+      <Routes>
+        <Route path="/" element={<Home darkMode={darkMode} />} />
+        <Route
+          path="/services/:id"
+          element={<ServiceDetails darkMode={darkMode} />}
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

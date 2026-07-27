@@ -4,7 +4,6 @@ import {
   X,
   Sun,
   Moon,
-  Search,
   Bell,
   Download,
   User,
@@ -39,24 +38,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
           </div>
         </div>
 
-        {/* Search */}
-        <div className="hidden lg:flex items-center relative">
-
-          <Search
-            size={16}
-            className="absolute left-3 text-gray-400"
-          />
-
-          <input
-            type="text"
-            placeholder="Search..."
-            className={`w-48 xl:w-56 h-10 rounded-full pl-10 pr-4 text-sm outline-none transition-all duration-300 ${darkMode
-                ? "bg-slate-900 border border-slate-700 focus:border-cyan-400"
-                : "bg-gray-100 border border-gray-300 focus:border-cyan-500"
-              }`}
-          />
-
-        </div>
+        
 
         {/* Desktop Links */}
         <ul className="hidden md:flex items-center gap-8 font-medium">
@@ -153,25 +135,6 @@ export default function Navbar({ darkMode, setDarkMode }) {
             : "bg-white border-gray-200"
             }`}
         >
-          {/* Search */}
-          <div className="px-6 pt-6">
-            <div className="relative">
-              <Search
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-              />
-
-              <input
-                type="text"
-                placeholder="Search..."
-                className={`w-full h-11 rounded-full pl-12 pr-4 outline-none ${darkMode
-                  ? "bg-slate-900 border border-slate-700"
-                  : "bg-gray-100 border border-gray-300"
-                  }`}
-              />
-            </div>
-          </div>
-
           {/* Links */}
           <ul className="flex flex-col gap-5 px-6 py-6 text-lg font-medium">
 
